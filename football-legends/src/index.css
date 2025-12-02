@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@300;400;600;700&display=swap');
 
 * {
   margin: 0;
@@ -6,27 +6,120 @@
   box-sizing: border-box;
 }
 
+html, body, #root {
+  height: 100%;
+}
+
 body {
   font-family: 'Poppins', sans-serif;
-  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-  color: #e0f2f1;
+  background: linear-gradient(135deg, #0a192f, #172a45, #1e3a5f);
+  color: #e0f7fa;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.container {
+/* ===== HEADER ===== */
+.header {
+  background: rgba(0, 255, 157, 0.12);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 255, 157, 0.3);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  flex-shrink: 0;
+}
+
+.header-content {
   max-width: 1280px;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 1.2rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
 
-/* Заголовки */
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  background: linear-gradient(90deg, #00d4ff, #00ff9d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-decoration: none;
+}
+
+.tagline {
+  color: #88ffff;
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+  flex: 1;
+  padding: 2rem 1rem;
+  max-width: 1280px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background: rgba(0, 0, 0, 0.7);
+  border-top: 1px solid rgba(0, 255, 157, 0.3);
+  padding: 3rem 0 2rem;
+  flex-shrink: 0;
+}
+
+.footer-content {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  color: #00ff9d;
+  margin-bottom: 1rem;
+}
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin: 1.5rem 0;
+}
+
+.social a {
+  color: #00d4ff;
+  font-size: 1.8rem;
+  transition: all 0.3s;
+}
+
+.social a:hover {
+  color: #00ff9d;
+  transform: translateY(-4px);
+}
+
+.copyright {
+  color: #666;
+  font-size: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+/* ===== ЗАГОЛОВКИ ===== */
 h1, h2, h3 {
   font-family: 'Orbitron', sans-serif;
   color: #00ff9d;
   text-shadow: 0 0 20px rgba(0, 255, 157, 0.5);
 }
 
-/* Карточка игрока */
+/* ===== КАРТОЧКИ ИГРОКОВ ===== */
 .player-card {
   background: rgba(255, 255, 255, 0.08);
   border-radius: 20px;
@@ -64,7 +157,7 @@ h1, h2, h3 {
   font-size: 1.1rem;
 }
 
-/* Детальная страница */
+/* ===== ДЕТАЛЬНАЯ СТРАНИЦА ===== */
 .detail-page {
   background: rgba(255, 255, 255, 0.05);
   border-radius: 24px;
@@ -77,12 +170,13 @@ h1, h2, h3 {
   display: inline-block;
   padding: 12px 32px;
   background: #00ff9d;
-  color: #0f2027;
+  color: #0a192f;
   border-radius: 50px;
   font-weight: 700;
   font-size: 1.1rem;
   margin-bottom: 2rem;
   transition: all 0.3s;
+  text-decoration: none;
 }
 
 .back-btn:hover {
@@ -125,11 +219,18 @@ h1, h2, h3 {
   font-family: 'Orbitron', sans-serif;
 }
 
+/* ===== АДАПТИВНОСТЬ ===== */
 @media (max-width: 868px) {
-  .detail-grid {
+  .detail-grid, .stats {
     grid-template-columns: 1fr;
   }
-  .stats {
-    grid-template-columns: 1fr;
+  
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .logo {
+    font-size: 2rem;
   }
 }
